@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pertemuan 8 — Cypress</title>
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <h1>Portofolio — Software Testing & Quality Assurance</h1>
+    <p>Nama: Adrian • NIM: H071231076 • Sistem Informasi</p>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="intro">
+  <h2>Pertemuan 8 — Cypress End-to-End Testing</h2>
+  <p class="desc">
+    Cypress adalah framework modern untuk melakukan <strong>End-to-End (E2E) testing</strong> 
+    aplikasi web secara cepat, real-time, dan mudah digunakan. Cypress berjalan secara langsung
+    di dalam browser sehingga mampu mengamati seluruh perilaku aplikasi layaknya pengguna asli.
+  </p>
+</section>
+
+<section class="content">
+
+<h3>1. Apa itu Cypress?</h3>
+<p>
+  Cypress adalah alat automasi berbasis JavaScript yang dirancang khusus untuk 
+  menguji aplikasi front-end modern (React, Vue, Angular, dll).  
+  Berbeda dengan Selenium, Cypress berjalan di dalam browser, sehingga eksekusi tes lebih cepat dan reliabel.
+</p>
+<ul>
+  <li>✅ Cocok untuk UI Automation & Regression Testing</li>
+  <li>✅ Real-time Test Execution (bisa lihat prosesnya langsung)</li>
+  <li>✅ Debugging sangat mudah melalui Time Travel</li>
+</ul>
+
+
+<h3>2. Instalasi Cypress</h3>
+<p>📌 Syarat: Node.js sudah terpasang</p>
+
+<pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;">
+npm init -y
+npm install cypress --save-dev
+</pre>
+
+<h4>Menjalankan Cypress</h4>
+<pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;">
+# Membuka Test Runner
+npx cypress open
+
+# Running headless di browser tertentu
+npx cypress run --browser chrome
+npx cypress run --browser firefox
+npx cypress run --browser edge
+</pre>
+
+<h3>3. Perintah Dasar Cypress</h3>
+<table style="width:100%;border-collapse:collapse;background:#0f172a;color:white;">
+  <tr style="background:#1e293b;">
+    <th>Command</th><th>Fungsi</th>
+  </tr>
+  <tr><td>cy.visit('URL')</td><td>Membuka halaman web</td></tr>
+  <tr><td>cy.get('selector')</td><td>Mencari element berdasarkan selector</td></tr>
+  <tr><td>cy.type('text')</td><td>Mengetik ke dalam input field</td></tr>
+  <tr><td>cy.click()</td><td>Melakukan klik pada element</td></tr>
+  <tr><td>cy.contains('text')</td><td>Mencari element berdasarkan teks</td></tr>
+  <tr><td>cy.url()</td><td>Mengecek URL saat ini</td></tr>
+</table>
+
+<h3>4. Keunggulan Cypress</h3>
+<ul>
+  <li><strong>Modern Architecture</strong> — tidak membutuhkan Selenium</li>
+  <li><strong>Interactive Test Runner</strong> — mudah untuk debugging</li>
+  <li><strong>Time Travel</strong> — dapat melihat snapshot setiap langkah tes</li>
+  <li><strong>Automatic Waiting</strong> — tidak perlu menambah manual wait()</li>
+  <li><strong>Real-Time Reloading</strong> — tes otomatis berjalan ulang saat file di-save</li>
+</ul>
+
+<h3>5. Contoh Live Coding — SauceDemo Login</h3>
+<p>Skenario: Login dengan kredensial valid</p>
+
+<pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;">
+describe('Login SauceDemo', () => {
+  it('Login valid', () => {
+    cy.visit('https://www.saucedemo.com');
+
+    cy.get('#user-name').type('standard_user');
+    cy.get('#password').type('secret_sauce');
+    cy.get('#login-button').click();
+
+    cy.url().should('contain', 'inventory');
+  });
+});
+</pre>
+
+<h3>6. Contoh Validation Assertion</h3>
+<p>Memvalidasi bahwa login gagal menghasilkan pesan error</p>
+
+<pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;">
+cy.get('.error-message-container')
+  .should('contain', 'Username and password do not match');
+</pre>
+
+<h3>7. Struktur Folder Cypress (v12+)</h3>
+<pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;">
+cypress/
+  └─ e2e/
+      └─ login.cy.js     # file test utama
+cypress.config.js        # konfigurasi Cypress
+node_modules/
+</pre>
+
+<h3>8. Kesimpulan</h3>
+<p>
+  Cypress memberikan pengalaman testing yang lebih cepat, mudah, dan stabil dibandingkan
+  tool automasi tradisional. Dengan fitur unggulan seperti Interactive Test Runner, 
+  Time Travel, dan Automatic Waits, Cypress menjadi solusi ideal untuk pengujian 
+  aplikasi web modern berbasis UI.
+</p>
+
+</section>
+
+<div class="button-container">
+  <a href="index.html" class="btn-back">← Kembali ke Daftar Materi</a>
+</div>
+
+</main>
+
+</body>
+</html>

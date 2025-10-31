@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pertemuan 5 — Pengantar Unit Testing</title>
+  <link rel="stylesheet" href="detail.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <h1>Portofolio — Software Testing & Quality Assurance</h1>
+      <p>Nama: Adrian • NIM: H071231076 • Program Studi: Sistem Informasi</p>
+      <nav class="nav">
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Pertemuan 5 — Pengantar Unit Testing</h2>
+      <p class="desc">
+        Materi ini membahas konsep dasar <strong>Unit Testing</strong> sebagai dasar untuk memastikan kualitas perangkat lunak.
+        Pembahasan meliputi definisi, manfaat, pola AAA (Arrange–Act–Assert), dan contoh framework populer.
+      </p>
+    </section>
+
+    <section class="content">
+      <h3>1. Apa Itu Unit Testing?</h3>
+      <p>
+        <strong>Unit Testing</strong> menguji bagian terkecil dari aplikasi — fungsi, metode, atau kelas — secara terisolasi.
+        Tes ini memastikan setiap komponen bekerja sesuai ekspektasi sebelum integrasi.
+      </p>
+
+      <div class="image-section">
+        <img src="img/testingplan.png" alt="Diagram Piramida Pengujian" />
+      </div>
+
+      <h4>Analogi Sederhana</h4>
+      <p>
+        Seperti mengecek tiap komponen mobil (mesin, rem, ban) sendiri-sendiri sebelum dirakit — jika tiap bagian lolos, rakitan akan lebih andal.
+      </p>
+
+      <h3>2. Mengapa Unit Testing Penting?</h3>
+      <p>
+        Beberapa manfaat utama unit testing:
+      </p>
+      <ul>
+        <li><strong>Mendeteksi bug lebih awal</strong> sehingga perbaikan lebih cepat dan murah.</li>
+        <li><strong>Meningkatkan kepercayaan saat refactoring</strong>.</li>
+        <li><strong>Menjadi dokumentasi hidup</strong> untuk penggunaan kode.</li>
+        <li><strong>Mendorong desain modular</strong> yang mudah diuji.</li>
+      </ul>
+
+      <h3>3. Framework Populer</h3>
+      <p>Ada banyak framework unit testing; beberapa yang populer:</p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Framework</th>
+            <th>Bahasa</th>
+            <th>Deskripsi singkat</th>
+            <th>Keunggulan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>JUnit 5</strong></td>
+            <td>Java</td>
+            <td>Framework standar untuk pengujian unit di ekosistem Java.</td>
+            <td>Integrasi IDE & build tools, anotasi & ekosistem matang.</td>
+          </tr>
+          <tr>
+            <td><strong>Jest</strong></td>
+            <td>JavaScript</td>
+            <td>Sering digunakan untuk aplikasi React/Node.js, cepat dan mudah dikonfigurasi.</td>
+            <td>Zero-config, snapshot testing, coverage bawaan.</td>
+          </tr>
+          <tr>
+            <td><strong>Pytest</strong></td>
+            <td>Python</td>
+            <td>Ringkas, mudah dibaca, dan sangat extensible.</td>
+            <td>Fixtures yang kuat dan laporan error yang informatif.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4. Pola Arrange–Act–Assert (AAA)</h3>
+      <p>Pola penulisan tes yang membagi setiap tes menjadi tiga bagian: persiapan, tindakan, dan verifikasi.</p>
+
+      <div class="image-section">
+        <img src="img/ilurpa.png" alt="Pola Arrange Act Assert" />
+        <p class="caption">Pola AAA — Arrange: siapkan; Act: jalankan; Assert: verifikasi hasil.</p>
+      </div>
+
+      <ul>
+        <li><strong>Arrange:</strong> Siapkan kondisi, input, dan mock/fixture.</li>
+        <li><strong>Act:</strong> Jalankan fungsi atau aksi yang diuji.</li>
+        <li><strong>Assert:</strong> Periksa hasil sesuai ekspektasi.</li>
+      </ul>
+
+      <h3>5. Contoh Singkat</h3>
+      <p>Contoh singkat menggunakan Pytest (Python) dan JUnit (Java) biasanya menunjukkan skenario seperti add/update/delete pada struktur data sederhana (mis. shopping cart, bank account).</p>
+
+      <h3>6. Kesimpulan</h3>
+      <p>
+        Unit testing adalah pondasi penting untuk kualitas perangkat lunak. Dengan menulis tes unit yang baik dan mengikuti pola seperti AAA,
+        pengembangan menjadi lebih cepat, aman, dan mudah dipelihara.
+      </p>
+    </section>
+
+    <div class="button-container">
+      <a href="index.html" class="btn-back">← Kembali ke Daftar Materi</a>
+    </div>
+  </main>
+</body>
+</html>

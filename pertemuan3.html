@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pertemuan 3 — Testing Plan</title>
+  <link rel="stylesheet" href="detail.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div>
+        <h1>Portofolio — Software Testing & Quality Assurance</h1>
+        <p>Nama: Adrian • NIM: H071231076 • Program Studi: Sistem Informasi</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <section class="intro">
+      <h2>Pertemuan 3 — Testing Plan (Rencana Pengujian)</h2>
+      <p class="desc">
+        Testing Plan adalah dokumen panduan yang menjelaskan bagaimana proses pengujian perangkat lunak akan dilakukan: ruang lingkup, strategi/metodologi, sumber daya, jadwal, dan deliverable testing. Dokumen ini bertindak sebagai acuan resmi tim QA agar kegiatan pengujian terstruktur dan konsisten. (Sumber: ringkasan materi kelompok). 
+      </p>
+    </section>
+
+    <section class="content">
+      <h3>A. Tujuan Testing Plan</h3>
+      <p>
+        Tujuan utama test plan adalah memberi gambaran jelas tentang apa yang akan diuji dan bagaimana cara mengujinya. Dokumen ini memastikan proses testing dapat menemukan defect sebanyak mungkin, menjaga kualitas agar sesuai dengan ekspektasi pengguna, serta mengoptimalkan penggunaan waktu dan sumber daya.
+      </p>
+
+      <h3>B. Komponen Utama Test Plan</h3>
+      <p>
+        Berikut komponen-komponen yang umumnya ada pada sebuah Testing Plan (mengacu pada praktik IEEE dan materi kelompok):
+      </p>
+
+      <h4>1. Plan Identifier</h4>
+      <p>
+        Penanda unik untuk dokumen test plan (mis. TP-ProjectA-v1). Berguna untuk tracking versi, pengelolaan arsip, dan referensi ketika ada revisi.
+      </p>
+
+      <h4>2. References</h4>
+      <p>
+        Daftar dokumen pendukung seperti requirement specification, design doc, standar kualitas, atau dokumen arsitektur yang menjadi acuan pembuatan test plan.
+      </p>
+
+      <h4>3. Introduction</h4>
+      <p>
+        Ringkasan (executive summary): tujuan pengujian, ruang lingkup, dan gambaran umum strategi. Bagian ini membantu stakeholder memahami fokus dan batasan pengujian sebelum masuk ke detail teknis.
+      </p>
+
+      <h4>4. Test Items</h4>
+      <p>
+        Daftar fitur, modul, atau artefak yang akan diuji — misalnya modul login, fitur pembayaran, API checkout. Test Items menjabarkan objek teknis yang menjadi target pengujian.
+      </p>
+
+      <h4>5. Software Risk Issues</h4>
+      <p>
+        Identifikasi potensi risiko yang dapat memengaruhi kualitas atau jadwal pengujian, misalnya: modul baru yang kompleks, dependensi terhadap layanan eksternal, requirement yang ambig, atau keterbatasan test environment. Untuk setiap risiko, sertakan mitigasi (mis. time buffer, test data tambahan, eskalasi ke developer).
+      </p>
+
+      <h4>6. Features to be Tested</h4>
+      <p>
+        Fitur-fitur yang akan diuji dari perspektif pengguna dan prioritasnya. Contoh: fungsionalitas checkout (priority tinggi), notifikasi email (priority medium).
+      </p>
+
+      <h4>7. Features Not to be Tested</h4>
+      <p>
+        Fitur yang dikecualikan dari scope pengujian serta alasan (mis. fitur deprecated, fitur third-party yang sudah tervalidasi, atau fitur rilis berikutnya). Menetapkan ini mengurangi ambiguitas terkait ekspektasi pengujian.
+      </p>
+
+      <h3>C. Approach (Pendekatan Pengujian)</h3>
+      <p>
+        Pendekatan menjelaskan strategi umum: level testing yang akan dijalankan (unit, integration, system, acceptance), teknik yang dipilih (black-box, white-box, gray-box), serta keputusan manual vs otomatisasi. Sertakan juga urutan testing (mis. smoke → functional → regression → performance).
+      </p>
+
+      <h4>Faktor yang perlu dipertimbangkan</h4>
+      <ul>
+        <li>Apakah unit tests sudah memadai? (developer-owned)</li>
+        <li>Apakah automatisasi diperlukan untuk regression suite?</li>
+        <li>Apakah ada kebutuhan performance/security testing?</li>
+        <li>Tooling yang akan dipakai (contoh: JUnit/Jest untuk unit, Selenium/Cypress untuk UI, Postman/Newman untuk API, JMeter/Gatling untuk performance).</li>
+      </ul>
+
+      <h3>D. Pass / Fail Criteria</h3>
+      <p>
+        Kriteria terukur untuk menentukan lulus/gagal testing:
+      </p>
+      <ul>
+        <li><strong>Pass criteria:</strong> semua test case critical berjalan sesuai, tidak ada defect kritis terbuka, dan persentase defect minor di bawah threshold tertentu.</li>
+        <li><strong>Fail criteria:</strong> ditemukan satu atau lebih defect kritis yang menghambat fungsi inti, atau sejumlah besar test case gagal sehingga rilis tidak dapat dilanjutkan.</li>
+      </ul>
+
+      <h3>E. Suspension Criteria & Resumption Requirements</h3>
+      <p>
+        <strong>Suspension criteria</strong> mendefinisikan kondisi yang memaksa pengujian dihentikan sementara (mis. build unusable, environment down, defect blocker).  
+        <strong>Resumption requirements</strong> menjelaskan kondisi yang harus dipenuhi agar testing dapat dilanjutkan (mis. bug blocker fixed & verified, environment restored, test data tersedia).
+      </p>
+
+      <h3>F. Test Deliverables</h3>
+      <p>
+        Artefak yang akan dihasilkan selama pengujian dan diserahkan ke stakeholder:
+      </p>
+      <ul>
+        <li>Test Plan (dokumen ini)</li>
+        <li>Test Cases & Test Scripts</li>
+        <li>Hasil Eksekusi Test (Test Execution Results)</li>
+        <li>Defect / Bug Reports</li>
+        <li>Test Summary Report / Test Closure Report</li>
+      </ul>
+
+      <h3>G. Remaining Test Tasks</h3>
+      <p>
+        Daftar kegiatan pengujian yang belum selesai pada saat pelaporan status: test cases yang belum dieksekusi, retest pending, regression suite yang harus diselesaikan, dsb.
+      </p>
+
+      <h3>H. Environmental Needs</h3>
+      <p>
+        Spesifikasi lingkungan pengujian yang diperlukan agar hasil valid dan dapat direproduksi:
+      </p>
+      <ul>
+        <li>Hardware & OS (mis. Windows 10, Ubuntu 20.04)</li>
+        <li>Software & versi (browser versi tertentu, DB version)</li>
+        <li>Test data dan data anonimasi</li>
+        <li>Akses & credential</li>
+        <li>Tools dan konfigurasi (Selenium Grid, CI runner, monitoring)</li>
+      </ul>
+
+      <h3>I. Responsibilities</h3>
+      <p>
+        Pembagian tanggung jawab tim: siapa Test Manager, test leads, siapa menulis test case, siapa mengeksekusi, dan siapa melakukan verifikasi fix. Sertakan juga jalur eskalasi jika ditemukan blocker.
+      </p>
+
+      <h3>J. Staffing and Training Needs</h3>
+      <p>
+        Kebutuhan personel (jumlah tester, skillset), serta rencana pelatihan singkat (onboarding, cheat-sheet, knowledge transfer) untuk memastikan tim siap menjalankan pengujian.
+      </p>
+
+      <h3>K. Schedule</h3>
+      <p>
+        Jadwal pengujian mencakup timeline mulai pengujian, periode eksekusi, fase retest, dan sign-off. Sertakan milestone penting (mis. test case review, end-to-end test, release approval). Pastikan jadwal mempertimbangkan ketergantungan terhadap build developer dan waktu retest.
+      </p>
+
+      <h3>L. Glossary</h3>
+      <p>
+        Daftar istilah teknis dan singkatan yang digunakan di dokumen agar semua pembaca memahami makna istilah seperti "Test Item", "Pass Criteria", "Regression", dsb.
+      </p>
+
+      <h3>M. Approvals</h3>
+      <p>
+        Bagian tanda tangan dan persetujuan dari stakeholder (Test Manager, Project Manager, Product Owner) yang menandakan penerimaan ruang lingkup, jadwal, dan sumber daya yang diusulkan.
+      </p>
+
+      <h3>N. Contoh Template Singkat (Ringkasan)</h3>
+      <pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;overflow:auto;">
+Test Plan ID: TP-ProjectA-v1
+Project: Project A
+Scope: Modul autentikasi, modul pembayaran
+Approach: Manual untuk UAT; automated regression (Selenium) untuk smoke & core flows
+Pass Criteria: 0 critical defects open; ≥95% functional test cases passed
+Suspend Criteria: Build unstable / environment down
+Deliverables: Test cases, execution report, bug report, test summary
+Approval: Test Manager / Product Owner
+</pre>
+
+      <h3>O. Tips Praktis</h3>
+      <ul>
+        <li>Buat test plan yang praktis: jelas, ringkas, dan mudah dipahami oleh tim non-teknis.</li>
+        <li>Prioritaskan test cases berdasarkan risiko dan dampak bisnis.</li>
+        <li>Gunakan checklist untuk review test cases sebelum eksekusi.</li>
+        <li>Integrasikan automatisasi untuk regression yang sering dijalankan.</li>
+      </ul>
+
+      <h3>P. Kesimpulan</h3>
+      <p>
+        Test Plan adalah dokumen sentral dalam tahapan QA yang membantu menyelaraskan ekspektasi, mengurangi risiko, dan memastikan proses pengujian berjalan terukur. Dengan komponen yang lengkap dan pendekatan yang jelas, tim QA dapat bekerja lebih efisien dan menghasilkan keluaran kualitas yang dapat dipercaya.
+      </p>
+    </section>
+
+    <div class="button-container">
+      <a href="index.html" class="btn-back">← Kembali ke Daftar Materi</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pertemuan 4 — Test Scenario, Test Case & Bug Report</title>
+  <link rel="stylesheet" href="detail.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <h1>Portofolio — Software Testing & Quality Assurance</h1>
+      <p>Nama: Adrian • NIM: H071231076 • Program Studi: Sistem Informasi</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Pertemuan 4 — Test Scenario, Test Case & Bug Report</h2>
+      <p class="desc">
+        Materi ini membahas konsep <strong>Test Scenario</strong> dan <strong>Test Case</strong> 
+        sebagai pondasi pengujian perangkat lunak, serta <strong>Bug Report</strong> 
+        sebagai dokumen pelaporan kesalahan yang ditemukan selama proses testing.
+        Contoh pada pertemuan ini menggunakan aplikasi <em>BMI Calculator</em> 
+        untuk menjelaskan hubungan antara skenario pengujian, test case, dan bug report.
+      </p>
+    </section>
+
+    <section class="content">
+      <h3>1. Pengertian Test Scenario</h3>
+      <p>
+        <strong>Test Scenario</strong> adalah gambaran umum mengenai alur besar pengujian
+        yang bertujuan memastikan fungsi utama aplikasi berjalan sesuai kebutuhan.  
+        Skenario pengujian menggambarkan “apa yang harus diuji” tanpa masuk ke detail langkah-langkahnya.
+      </p>
+      <p>Contoh skenario pengujian pada aplikasi BMI:</p>
+      <ul>
+        <li>TS_01 — Menguji perhitungan BMI berdasarkan input berat dan tinggi.</li>
+        <li>TS_02 — Menguji klasifikasi hasil BMI (Underweight, Normal, Overweight, Obese).</li>
+        <li>TS_03 — Menguji penyimpanan dan tampilan riwayat hasil BMI.</li>
+      </ul>
+
+      <div class="image-section">
+        <img src="img/ilurtest.png" alt="Test Scenario Example" />
+        <p class="caption">Gambar: Contoh struktur Test Scenario dan kaitannya dengan Test Case.</p>
+      </div>
+
+      <h3>2. Pengertian Test Case</h3>
+      <p>
+        <strong>Test Case</strong> adalah rincian langkah spesifik dari sebuah test scenario.
+        Setiap test case berisi input, langkah pengujian, hasil yang diharapkan,
+        serta status aktual. Test case menjawab pertanyaan “bagaimana melakukan pengujian”.
+      </p>
+
+      <h4>Komponen Test Case:</h4>
+      <ul>
+        <li><strong>ID Test Case</strong> — penanda unik (mis. TC_01, TC_02).</li>
+        <li><strong>Precondition</strong> — kondisi awal sebelum pengujian dilakukan.</li>
+        <li><strong>Steps</strong> — urutan langkah-langkah yang harus dijalankan tester.</li>
+        <li><strong>Data</strong> — input yang digunakan dalam pengujian.</li>
+        <li><strong>Expected Result</strong> — hasil yang diharapkan jika sistem berjalan benar.</li>
+      </ul>
+
+      <h3>3. Contoh Test Scenario & Test Case (Aplikasi BMI)</h3>
+
+      <h4><strong>Scenario 1 — Kalkulator BMI (TS_01)</strong></h4>
+      <table style="width:100%;border-collapse:collapse;background:#0f172a;color:#e2e8f0;">
+        <tr style="background:#1e293b;"><th>ID TC</th><th>Judul</th><th>Precondition</th><th>Langkah</th><th>Data</th><th>Hasil Diharapkan</th></tr>
+        <tr><td>TC_01</td><td>Input valid untuk hitung BMI</td><td>Aplikasi terbuka di halaman kalkulator</td><td>Masukkan berat 60 kg dan tinggi 170 cm lalu klik “Hitung”</td><td>Berat = 60 kg<br/>Tinggi = 170 cm</td><td>BMI = 20.76 tampil di layar</td></tr>
+        <tr><td>TC_02</td><td>Input kosong</td><td>Aplikasi terbuka di halaman kalkulator</td><td>Biarkan kolom berat kosong, isi tinggi 165 cm, klik “Hitung”</td><td>Berat = kosong</td><td>Muncul pesan error “Input tidak boleh kosong”</td></tr>
+        <tr><td>TC_03</td><td>Input ekstrim (boundary)</td><td>Aplikasi terbuka</td><td>Masukkan berat 1 kg dan tinggi 250 cm, klik “Hitung”</td><td>Berat = 1 kg<br/>Tinggi = 250 cm</td><td>BMI = 0.16 tampil di layar</td></tr>
+      </table>
+
+      <h4><strong>Scenario 2 — Klasifikasi BMI (TS_02)</strong></h4>
+      <ul>
+        <li>TC_04 — Klasifikasi Normal: berat 60 kg, tinggi 170 cm → hasil “Normal”.</li>
+        <li>TC_05 — Klasifikasi Overweight: berat 80 kg, tinggi 165 cm → hasil “Overweight”.</li>
+        <li>TC_06 — Klasifikasi Obese: berat 100 kg, tinggi 160 cm → hasil “Obese”.</li>
+      </ul>
+
+      <h4><strong>Scenario 3 — History BMI (TS_03)</strong></h4>
+      <ul>
+        <li>TC_07 — Simpan hasil BMI ke history → data tersimpan.</li>
+        <li>TC_08 — Tampilkan daftar history → riwayat BMI ditampilkan.</li>
+      </ul>
+
+      <h3>4. Bug Report</h3>
+      <p>
+        <strong>Bug Report</strong> adalah laporan kesalahan atau anomali yang ditemukan saat pengujian.
+        Tujuannya agar tim developer memahami dan memperbaiki masalah dengan cepat.
+        Laporan bug berisi deskripsi bug, langkah reproduksi, hasil aktual vs diharapkan, tingkat keparahan (severity), dan prioritas (priority).
+      </p>
+
+      <h4>Komponen Bug Report:</h4>
+      <ul>
+        <li>Bug ID</li>
+        <li>Judul Bug</li>
+        <li>Langkah reproduksi</li>
+        <li>Hasil aktual dan hasil yang diharapkan</li>
+        <li>Severity (tingkat dampak)</li>
+        <li>Priority (urgensi perbaikan)</li>
+        <li>Reporter dan Assignee</li>
+      </ul>
+
+      <h4>Contoh Bug Report Aplikasi BMI</h4>
+      <table style="width:100%;border-collapse:collapse;background:#0f172a;color:#e2e8f0;">
+        <tr><th>Field</th><th>Deskripsi</th></tr>
+        <tr><td>Bug ID</td><td>BUG-001</td></tr>
+        <tr><td>Judul Bug</td><td>Aplikasi crash saat input kosong pada field berat badan</td></tr>
+        <tr><td>Langkah Reproduksi</td><td>1. Buka aplikasi BMI Calculator <br/>2. Biarkan field berat badan kosong <br/>3. Isi field tinggi 165 cm <br/>4. Klik “Hitung”</td></tr>
+        <tr><td>Actual Result</td><td>Aplikasi langsung crash setelah klik “Hitung”</td></tr>
+        <tr><td>Expected Result</td><td>Sistem menampilkan pesan error “Input tidak boleh kosong”</td></tr>
+        <tr><td>Severity</td><td>Critical</td></tr>
+        <tr><td>Priority</td><td>High</td></tr>
+        <tr><td>Assignee</td><td>Developer Team</td></tr>
+        <tr><td>Reporter</td><td>QA Tester</td></tr>
+        <tr><td>Environment</td><td>Android 12, Samsung A52 (v1.0-beta)</td></tr>
+      </table>
+
+      <h3>5. Bug Severity dan Priority</h3>
+      <p>
+        <strong>Severity</strong> menunjukkan seberapa serius dampak bug terhadap fungsionalitas sistem.  
+        <strong>Priority</strong> menunjukkan seberapa cepat bug harus diperbaiki berdasarkan urgensi bisnis.
+      </p>
+      <ul>
+        <li><strong>High Severity & High Priority:</strong> bug kritis yang menghentikan fungsi utama (harus segera diperbaiki).</li>
+        <li><strong>High Priority & Low Severity:</strong> bug kecil tapi penting bagi pengalaman pengguna.</li>
+        <li><strong>Low Priority & High Severity:</strong> bug besar namun jarang terjadi.</li>
+        <li><strong>Low Priority & Low Severity:</strong> bug minor yang tidak mendesak diperbaiki.</li>
+      </ul>
+
+      <h3>6. Kesimpulan</h3>
+      <p>
+        <strong>Test Scenario</strong> membantu mendefinisikan area pengujian, 
+        <strong>Test Case</strong> menguraikan langkah spesifik pengujian, 
+        sedangkan <strong>Bug Report</strong> mendokumentasikan masalah yang ditemukan.
+        Ketiga dokumen ini bekerja bersama untuk menjamin kualitas perangkat lunak yang terukur, 
+        teruji, dan siap digunakan oleh pengguna akhir.
+      </p>
+    </section>
+
+    <div class="button-container">
+      <a href="index.html" class="btn-back">← Kembali ke Daftar Materi</a>
+    </div>
+  </main>
+</body>
+</html>

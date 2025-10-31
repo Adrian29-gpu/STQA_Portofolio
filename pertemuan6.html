@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pertemuan 6 — API Testing</title>
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <h1>Portofolio — Software Testing & Quality Assurance</h1>
+    <p>Nama: Adrian • NIM: H071231076 • Sistem Informasi</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="intro">
+    <h2>Pertemuan 6 — API Testing</h2>
+    <p class="desc">
+      API Testing memfokuskan pada pengujian Application Programming Interface untuk
+      memastikan fungsi komunikasi antar sistem berjalan benar. Pengujian dilakukan
+      langsung pada layer backend tanpa GUI sehingga lebih cepat dan efisien.
+    </p>
+  </section>
+
+  <section class="content">
+    
+    <h3>1. Apa itu API Testing?</h3>
+    <p>
+      API Testing adalah proses menguji API untuk memverifikasi apakah API 
+      berfungsi sesuai spesifikasi, mampu menangani berbagai skenario, dan 
+      memberikan response yang benar berdasarkan input. 
+    </p>
+
+    <h3>2. Mengapa API Testing Penting?</h3>
+    <ul>
+      <li>✅ Memastikan output API sesuai dengan kebutuhan sistem</li>
+      <li>✅ Meningkatkan keandalan aplikasi dengan menemukan bug lebih awal</li>
+      <li>✅ Menjamin keamanan aplikasi dari akses tidak sah</li>
+      <li>✅ Mengukur performa dan stabilitas API dalam berbagai beban</li>
+      <li>✅ Lebih cepat dibandingkan UI Testing karena tanpa tampilan</li>
+      <li>✅ Mendukung otomatisasi pengujian dan CI/CD pipeline</li>
+    </ul>
+
+    <div class="image-section">
+      <img src="img/ilurapi.png" alt="API Testing" />
+      <p class="caption">Ilustrasi API sebagai penghubung antara aplikasi dengan server.</p>
+    </div>
+
+    <h3>3. Tools yang Umum Digunakan</h3>
+    <h4>🔹 Postman</h4>
+    <ul>
+      <li>User-Friendly tampilan mudah dipahami</li>
+      <li>Mendukung HTTP Methods lengkap (GET, POST, PUT, DELETE, ...)</li>
+      <li>Memiliki fitur Automated Testing & Collection Runner</li>
+      <li>Dapat mengatur Environment & Variabel sangat fleksibel</li>
+      <li>Menampilkan Response API secara real-time (JSON viewer)</li>
+    </ul>
+
+    <h4>🔹 SOAPUI</h4>
+    <ul>
+      <li>Mendukung SOAP & REST API</li>
+      <li>Dapat menguji security, performance, load testing</li>
+      <li>Cocok untuk enterprise testing yang kompleks</li>
+      <li>Mendukung Data-Driven Testing (Excel/Database)</li>
+    </ul>
+
+    <h3>4. Anatomi Request API</h3>
+    <p>Komponen yang dikirim dari client → server:</p>
+    <ul>
+      <li><strong>HTTP Method</strong> — Aksi yang dilakukan<br>Contoh: <code>GET, POST, PUT, DELETE</code></li>
+      <li><strong>URL Endpoint</strong> — Alamat data yang dituju</li>
+      <li><strong>Headers</strong> — Authentication token, Content-Type</li>
+      <li><strong>Body</strong> — Data yang dikirim (khusus POST/PUT)</li>
+    </ul>
+
+<pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;">
+POST https://api.example.com/users
+Content-Type: application/json
+
+{
+  "nama": "Adrian",
+  "email": "adrian@example.com"
+}
+</pre>
+
+    <h3>5. Anatomi Response API</h3>
+    <p>Balasan dari server setelah request diproses:</p>
+    <ul>
+      <li><strong>Status Code</strong> — Menentukan hasil response</li>
+      <li><strong>Response Body</strong> — Data berupa JSON/XML</li>
+      <li><strong>Headers</strong> — Informasi tentang response</li>
+    </ul>
+
+    <table style="width:100%;border-collapse:collapse;background:#0f172a">
+      <tr style="background:#1e293b;color:white">
+        <th>Kode</th><th>Status</th><th>Arti</th>
+      </tr>
+      <tr><td>200</td><td>OK</td><td>Berhasil</td></tr>
+      <tr><td>201</td><td>Created</td><td>Data berhasil dibuat</td></tr>
+      <tr><td>400</td><td>Bad Request</td><td>Input tidak valid</td></tr>
+      <tr><td>401</td><td>Unauthorized</td><td>Token/auth salah</td></tr>
+      <tr><td>404</td><td>Not Found</td><td>Endpoint tidak ditemukan</td></tr>
+      <tr><td>500</td><td>Server Error</td><td>Kesalahan pada server</td></tr>
+    </table>
+
+    <h3>6. Cara Kirim Request dengan Postman</h3>
+    <ol>
+      <li>Buka aplikasi Postman</li>
+      <li>Pilih metode request: GET/POST/PUT/DELETE</li>
+      <li>Masukkan URL API</li>
+      <li>Jika POST/PUT, isi Body dalam format JSON</li>
+      <li>Klik <strong>Send</strong></li>
+      <li>Lihat response di bawah: status code + body</li>
+    </ol>
+
+    <h3>7. Live API Testing (Contoh Publik API)</h3>
+    <p>Berikut contoh API publik yang umum digunakan untuk testing:</p>
+
+<pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;">
+GET https://jsonplaceholder.typicode.com/users
+</pre>
+
+    <p>Response yang diterima berupa data JSON list user</p>
+
+    <h3>8. Kesimpulan</h3>
+    <p>
+      API Testing merupakan fondasi penting integrasi antar sistem modern. 
+      Tes API dilakukan lebih cepat, lebih stabil, dan sangat mendukung automatisasi.
+      Tools seperti Postman dan SOAPUI menjadi senjata utama QA dalam memverifikasi kualitas 
+      API agar aplikasi dapat berkomunikasi dengan baik, aman, dan efisien.
+    </p>
+
+  </section>
+
+  <div class="button-container">
+    <a href="index.html" class="btn-back">← Kembali ke Daftar Materi</a>
+  </div>
+
+</main>
+
+</body>
+</html>

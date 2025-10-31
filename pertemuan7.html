@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pertemuan 7 — Selenium WebDriver</title>
+  <link rel="stylesheet" href="detail.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <h1>Portofolio — Software Testing & Quality Assurance</h1>
+    <p>Nama: Adrian • NIM: H071231076 • Sistem Informasi</p>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="intro">
+  <h2>Pertemuan 7 — Selenium WebDriver</h2>
+  <p class="desc">
+    Selenium WebDriver digunakan untuk melakukan automasi pengujian pada aplikasi web secara langsung pada browser.
+    Selenium mendukung berbagai bahasa pemrograman seperti Python, Java, dan JavaScript serta bisa diintegrasikan dengan framework testing modern.
+  </p>
+</section>
+
+<section class="content">
+
+<h3>1. Apa itu Selenium?</h3>
+<p>
+  Selenium adalah framework open-source yang digunakan untuk melakukan otomatisasi browser.
+  Selenium memungkinkan browser dijalankan secara otomatis untuk melakukan interaksi seperti klik tombol,
+  mengisi form, validasi teks, dan navigasi halaman tanpa campur tangan manusia.
+</p>
+
+<ul>
+  <li>Mendukung berbagai browser: Chrome, Firefox, Edge, Safari</li>
+  <li>Cross-platform: Windows, MacOS, Linux</li>
+  <li>Dapat dikombinasikan dengan CI/CD pipeline untuk automatisasi regression</li>
+  <li>Dukungan komunitas besar dan dokumentasi lengkap</li>
+</ul>
+
+<h3>2. Komponen Selenium</h3>
+<ul>
+  <li><strong>Selenium WebDriver</strong> — mengontrol browser secara langsung</li>
+  <li><strong>Selenium IDE</strong> — merekam aksi user secara otomatis</li>
+  <li><strong>Selenium Grid</strong> — performa paralel testing di banyak mesin</li>
+</ul
+
+<h3>3. Instalasi Selenium untuk Python</h3>
+
+<pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;">
+pip install selenium
+</pre>
+
+<p>Lalu download WebDriver sesuai browser (contoh: ChromeDriver)</p>
+<a href="https://chromedriver.chromium.org/downloads" target="_blank">🔗 ChromeDriver Download</a>
+
+<h3>4. Contoh: Membuka Browser</h3>
+
+<pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;">
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+
+service = Service("chromedriver.exe")
+driver = webdriver.Chrome(service=service)
+
+driver.get("https://www.google.com")
+</pre>
+
+<h3>5. Interaksi dengan Elemen HTML</h3>
+
+<p>Locator populer untuk menemukan elemen:</p>
+<ul>
+  <li><code>id</code></li>
+  <li><code>name</code></li>
+  <li><code>class_name</code></li>
+  <li><code>xpath</code></li>
+  <li><code>css_selector</code></li>
+</ul>
+
+<pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;">
+from selenium.webdriver.common.by import By
+
+driver.find_element(By.ID, "user-name").send_keys("standard_user")
+driver.find_element(By.ID, "password").send_keys("secret_sauce")
+driver.find_element(By.ID, "login-button").click()
+</pre>
+
+<h3>6. Contoh Test Scenario</h3>
+<p>Skenario pengujian aplikasi <strong>SauceDemo</strong>:</p>
+
+<ul>
+  <li><strong>TS-001:</strong> Login berhasil</li>
+  <li><strong>TS-002:</strong> Login gagal dengan input salah</li>
+  <li><strong>TS-003:</strong> Menambahkan produk ke keranjang</li>
+</ul>
+
+<h3>7. Test Case</h3>
+<table style="width:100%;border-collapse:collapse;background:#0f172a;color:#e2e8f0;">
+<tr style="background:#1e293b;">
+  <th>ID</th><th>Deskripsi</th><th>Langkah</th><th>Hasil Diharapkan</th>
+</tr>
+<tr>
+  <td>TC-001</td><td>Login berhasil</td>
+  <td>Input username: standard_user<br>Input password: secret_sauce</td>
+  <td>Masuk ke halaman inventory</td>
+</tr>
+<tr>
+  <td>TC-002</td><td>Login gagal</td>
+  <td>Input kredensial salah → klik login</td>
+  <td>Tampil error “Username and password do not match”</td>
+</tr>
+<tr>
+  <td>TC-003</td><td>Tambah produk ke keranjang</td>
+  <td>Login → klik “Add to cart” pada produk</td>
+  <td>Keranjang bertambah 1 item</td>
+</tr>
+</table>
+
+<h3>8. Contoh Assertion dalam Automasi</h3>
+
+<pre style="background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;">
+assert "inventory" in driver.current_url
+print("Login Success ✅")
+</pre>
+
+<h3>9. Keuntungan Menggunakan Selenium</h3>
+<ul>
+  <li>Otomatisasi pengujian regression testing</li>
+  <li>Dapat berjalan di berbagai browser (Cross-Browser Testing)</li>
+  <li>Integrasi dengan pipeline DevOps</li>
+  <li>Efisiensi waktu dibandingkan manual testing</li>
+</ul>
+
+<h3>10. Kesimpulan</h3>
+<p>
+  Selenium WebDriver menjadi pilihan utama QA Automation Engineer dalam pengujian aplikasi web.
+  Kemampuan mengontrol browser secara langsung, fleksibel dengan berbagai bahasa pemrograman,
+  serta dapat diintegrasikan dengan berbagai tools menjadikannya powerful untuk automation testing modern.
+</p>
+
+</section>
+
+<div class="button-container">
+  <a href="index.html" class="btn-back">← Kembali ke Daftar Materi</a>
+</div>
+
+</main>
+
+</body>
+</html>
